@@ -1,0 +1,73 @@
+/* Базовые стили дизайн-системы и правила чистого экспорта PNG */
+:root {
+  --ui-bg: #F4F5F8;
+  --ui-dark: #14151A;
+  --ui-dark-card: #1E2028;
+  --ui-blue: #0066FF;
+  --ui-blue-hover: #0052CC;
+  --ui-blue-light: #EBF2FF;
+  --ui-green: #00B87C;
+  --ui-green-light: #E6F8F2;
+  --ui-lime: #C4F626;
+  --ui-border: #E5E7EB;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Golos Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ui-bg);
+  color: var(--ui-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Аккуратный скроллбар */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ECEEF2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5CAD4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
+
+/* Режим чистого захвата A4 для html2canvas */
+.export-capture-mode {
+  width: 820px !important;
+  max-width: 820px !important;
+  min-width: 820px !important;
+  margin: 0 !important;
+  border-radius: 0px !important;
+  border: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  background: #FFFFFF !important;
+}
+
+.export-capture-mode .resume-pill {
+  display: inline-block !important;
+  line-height: 1.2 !important;
+  padding: 4px 10px 6px 10px !important;
+  vertical-align: middle !important;
+}
+
+.export-capture-mode .resume-a4-header {
+  border-radius: 0px !important;
+}

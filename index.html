@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор резюме и портфолио • Аналитика</title>
+
+  <!-- Шрифт Golos Text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Иконки FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Golos Text"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          },
+          colors: {
+            ui: {
+              bg: '#F4F5F8',
+              dark: '#14151A',
+              darkCard: '#1E2028',
+              blue: '#0066FF',
+              blueHover: '#0052CC',
+              blueLight: '#EBF2FF',
+              green: '#00B87C',
+              greenLight: '#E6F8F2',
+              lime: '#C4F626',
+              border: '#E5E7EB'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- html2canvas для экспорта резюме в PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <!-- Локальные стили -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col pb-16">
+
+  <!-- Панель внутреннего тестирования сценариев входа -->
+  <div id="top-demo-bar" class="bg-ui-dark text-white border-b border-white/10"></div>
+
+  <!-- Основная sticky-шапка с 4-шаговым степпером -->
+  <header id="main-sub-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-ui-border shadow-xs"></header>
+
+  <!-- Контейнер экранов 1–4 -->
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6 flex-1">
+    <section id="screen-1" class="space-y-6 fade-in"></section>
+    <section id="screen-2" class="hidden space-y-6 fade-in"></section>
+    <section id="screen-3" class="hidden space-y-6 fade-in"></section>
+    <section id="screen-4" class="hidden space-y-6 fade-in"></section>
+  </main>
+
+  <!-- Модальное окно деталей учебного проекта -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4"
+       onclick="if(event.target === this) closeProjectModal()">
+    <div id="project-modal-body" class="bg-white rounded-[24px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-ui-border fade-in"></div>
+  </div>
+
+  <!-- Всплывающие уведомления -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none"></div>
+
+  <!-- Модули данных (новые направления подключаются здесь одной строкой) -->
+  <script src="data/common.js"></script>
+  <script src="data/analytics.js"></script>
+  <!-- <script src="data/it.js"></script> -->
+  <!-- <script src="data/design.js"></script> -->
+  <!-- <script src="data/marketing.js"></script> -->
+
+  <!-- Ядро, интерфейс и экспорт -->
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/export.js"></script>
+</body>
+</html>
